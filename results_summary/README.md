@@ -1,6 +1,6 @@
 # 结果表与图
 
-正式论文包含架构比较与脑监督训练两个实验。CSV 中的相关系数保留原始精度，首页与论文四舍五入至三位小数。
+正式论文包含架构比较、脑监督训练，以及分半可靠性和跨类别泛化检验。CSV 保留各项统计量的原始精度。
 
 | 文件 | 内容 |
 |---|---|
@@ -10,6 +10,9 @@
 | [训练条件均值](training/group_means.csv) · [训练逐项得分](training/scores.csv) | V1、hV4 和 LOC 的编码、解码、RSA、有效秩与分类结果。得分表有 144 行，包含冻结参照。 |
 | [训练曲线](training/curves.csv) · [运行记录](training/COMPLETE.json) | 39 次视觉适配器训练，每次 6 轮。种子为 11、22、33。 |
 | [跨人 RSA 参照](training/between_subject_reference.csv) | 每个脑区用另两名被试的平均图片距离排序，与留出被试的排序求 Spearman 相关。 |
+| [分半可靠性](generalization/reliability.csv) · [补充实验公开汇总包](archives/THINGS_generalization_summary.zip) | 每名被试、每个脑区在奇数和偶数会话之间的体素相关中位数、四分位数和正相关比例。 |
+| [类别条件均值](generalization/group_means.csv) · [逐人均值](generalization/subject_means.csv) · [配对差值](generalization/paired_differences.csv) | 同一批测试图在已见与未见类别条件下的 hV4 正向和反向读出、RSA 与特征有效秩。 |
+| [逐次训练得分](generalization/scores.csv) · [类别划分](generalization/category_splits.npz) · [运行记录](generalization/COMPLETE.json) | 各条件均用 480 个类别，三次抽样，三个训练种子和三名留出被试；共 162 次训练。 |
 | [架构比较图](figures/bidirectional_prediction.png) · [逐被试训练比较图](figures/held_out_subjects.png) | 论文两张主图的高分辨率版本。 |
 
 **三个指标的读法。** 正向和反向均先对每个体素或特征通道跨测试图片求 Pearson 相关，再取目标单元的中位数。RSA 对两套表征的 4,950 个配对距离求 Spearman 相关。训练条件先在同一被试内平均种子，再平均被试。三名被试约束了总体推断，跨人 RSA 提供表征结构参照。

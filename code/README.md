@@ -13,7 +13,7 @@ python code/prepare_rois.py data/betas_csv.zip data/v1_hv4.npz
 python code/prepare_weights.py code
 ```
 
-## 运行两个实验
+## 运行架构比较与脑监督训练
 
 ```sh
 python code/roi8/run.py --loc data/loc.npz --rois data/v1_hv4.npz --images data/object_images --out runs/roi8
@@ -28,4 +28,14 @@ python code/training/train.py --loc data/loc.npz --rois data/v1_hv4.npz --images
 
 ```sh
 python code/figures.py --roi-results results_summary/archives/THINGS_roi8_tables.zip --train-results results_summary/archives/THINGS_braintrain_scores.zip --loc data/loc.npz --rois data/v1_hv4.npz --out runs/paper_figures --font /path/to/chinese-font.ttf
+```
+
+## 复现分半可靠性和未见类别检验
+
+下列命令先按会话取回原始重复试次，再在三次类别抽样、三个随机种子、三名留出被试下重新训练三组适配器。每次训练使用 4,800 张图，另用 960 张验证，两个条件共用同一批 100 张测试图。最后一条命令可仅用公开结果包和类别元数据复核论文中的配对比较。[补充实验协议](generalization/PROTOCOL.md)
+
+```sh
+python code/generalization/prepare_repeats.py data/betas_csv.zip code/training/baseline_split.npz data/repeats.npz
+python code/generalization/study.py --loc data/loc.npz --rois data/v1_hv4.npz --images data/object_images --access-file data/publisher_image_access.txt --repeats data/repeats.npz --out runs/category-study
+python code/generalization/summarize.py results_summary/archives/THINGS_generalization_summary.zip code/training/labels.npz runs/category-summary
 ```

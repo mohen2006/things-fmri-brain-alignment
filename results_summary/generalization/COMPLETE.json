@@ -1,0 +1,23 @@
+{
+  "fits": 162,
+  "epochs": 6,
+  "draws": [
+    101,
+    202,
+    303
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "n_subjects": 3,
+  "n_test": 100,
+  "n_train": 4800,
+  "n_val": 960,
+  "reliability_rows": 9,
+  "torch": "2.4.1+cu124",
+  "device": "cuda",
+  "gpu": "NVIDIA H20",
+  "seconds": 967.7264285637066
+}
