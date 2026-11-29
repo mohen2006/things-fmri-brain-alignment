@@ -1,0 +1,14 @@
+{
+  "fits": 39,
+  "rows": 144,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "epochs": 6,
+  "seconds": 407.5363069563173,
+  "device": "cuda",
+  "gpu": "NVIDIA H20",
+  "torch": "2.4.1+cu124"
+}

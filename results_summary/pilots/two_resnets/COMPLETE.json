@@ -1,0 +1,23 @@
+{
+  "n_scores": 48,
+  "torch": "2.4.1+cu124",
+  "torchvision": "0.19.1+cu124",
+  "train": 7200,
+  "validation": 1440,
+  "test": 100,
+  "test_repeats": 12,
+  "random_seeds": [
+    11,
+    22,
+    33
+  ],
+  "alpha_grid": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "permutations": 100,
+  "device": "cuda"
+}

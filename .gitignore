@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+runs/
+checkpoints/
+*.pth
+*.pt
+.env
+password_images.txt
+publisher_image_access.txt

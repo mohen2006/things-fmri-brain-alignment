@@ -1,0 +1,188 @@
+{
+  "rows": 2160,
+  "models": [
+    "alexnet",
+    "vgg16",
+    "resnet18",
+    "densenet121",
+    "mobilenet_v2",
+    "vit_b_32",
+    "swin_t",
+    "maxvit_t"
+  ],
+  "stages": {
+    "alexnet": [
+      [
+        "features.1",
+        "features.7",
+        "features.11"
+      ],
+      [
+        64,
+        384,
+        256
+      ],
+      [
+        55,
+        13,
+        13
+      ]
+    ],
+    "vgg16": [
+      [
+        "features.3",
+        "features.15",
+        "features.29"
+      ],
+      [
+        64,
+        256,
+        512
+      ],
+      [
+        224,
+        56,
+        14
+      ]
+    ],
+    "resnet18": [
+      [
+        "layer1",
+        "layer3",
+        "layer4"
+      ],
+      [
+        64,
+        256,
+        512
+      ],
+      [
+        56,
+        14,
+        7
+      ]
+    ],
+    "densenet121": [
+      [
+        "features.transition1.relu",
+        "features.transition3.relu",
+        "features.norm5"
+      ],
+      [
+        256,
+        1024,
+        1024
+      ],
+      [
+        56,
+        14,
+        7
+      ]
+    ],
+    "mobilenet_v2": [
+      [
+        "features.6",
+        "features.13",
+        "features.18"
+      ],
+      [
+        32,
+        96,
+        1280
+      ],
+      [
+        28,
+        14,
+        7
+      ]
+    ],
+    "vit_b_32": [
+      [
+        "encoder.layers.encoder_layer_2",
+        "encoder.layers.encoder_layer_5",
+        "encoder.layers.encoder_layer_11"
+      ],
+      [
+        768,
+        768,
+        768
+      ],
+      [
+        7,
+        7,
+        7
+      ]
+    ],
+    "swin_t": [
+      [
+        "features.1",
+        "features.5",
+        "norm"
+      ],
+      [
+        96,
+        384,
+        768
+      ],
+      [
+        56,
+        14,
+        7
+      ]
+    ],
+    "maxvit_t": [
+      [
+        "blocks.0",
+        "blocks.2",
+        "blocks.3"
+      ],
+      [
+        64,
+        256,
+        512
+      ],
+      [
+        56,
+        14,
+        7
+      ]
+    ]
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "alphas": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "voxels": {
+    "V1": {
+      "01": 1049,
+      "02": 1104,
+      "03": 839
+    },
+    "hV4": {
+      "01": 613,
+      "02": 577,
+      "03": 472
+    },
+    "LOC": {
+      "01": 2700,
+      "02": 1175,
+      "03": 423
+    }
+  },
+  "splits": [
+    7200,
+    1440,
+    100
+  ],
+  "seconds": 2159.59,
+  "torch": "2.4.1+cu124",
+  "torchvision": "0.19.1+cu124"
+}

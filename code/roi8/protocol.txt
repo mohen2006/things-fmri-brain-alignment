@@ -1,0 +1,32 @@
+THINGS-fMRI 视觉层级与模型表征
+
+脑区与分析目标
+采用发布者 VoxelMetadata 中的 V1、hV4、lLOC ∪ rLOC。V1 和 hV4 取视网膜拓扑定位的标签；LOC 取物体选择性的功能定位标签，左右合并，每个体素只计一次。每个被试分别处理。浅、中、深层分别作为 V1、hV4、LOC 的先验候选；主实验完整交叉三层和三个脑区，允许数据与先验不同。
+
+预先确定的三级取层（左至右为浅、中、深，具体模块路径见 run.py 的 TAPS）
+AlexNet：ReLU(conv1)、ReLU(conv3)、ReLU(conv5)。
+VGG-16：relu1_2、relu3_3、relu5_3，均在相应的池化之前。
+ResNet-18：残差组 layer1、layer3、layer4 的末端。
+DenseNet-121：denseblock1、3、4 的输出，分别接相应 BN/ReLU，位于后继降采样或分类池化之前。
+MobileNetV2：输出通道为 32、96 的倒残差组末端，以及分类池化前 1280 通道的末端卷积。
+ViT-B/32：第 3、6、12 个编码块的残差输出，去除 CLS 后将 49 个 patch token 排成 7 × 7。
+Swin-T：stage 1、3、4 的末端，第 4 阶段使用最终 LayerNorm 的输出。
+MaxViT-T：stage 1、3、4 的末端。该模型同时有 MBConv 和多轴注意力，在论文中注明为混合型 Transformer。
+
+取层依据
+Güçlü & van Gerven (2015)，基于训练数据的逐体素选层及视觉层级比较：https://pmc.ncbi.nlm.nih.gov/articles/PMC6605414/
+Horikawa & Kamitani (2019)，AlexNet 和 VGG-19 的逐层 fMRI 解码；本实验取 VGG-16 的同名卷积阶段：https://www.nature.com/articles/sdata201912
+Xu & Vaziri-Pashkam (2021)，多架构、跨视觉脑区的层级比较（RSA；结果口径与本次编码不同）：https://www.nature.com/articles/s41467-021-22244-7
+BERG 在 THINGS-fMRI 提取 ViT-B/32 全部 12 层 patch token：https://brain-encoding-response-generator.readthedocs.io/en/stable/models/model_cards/fmri-things_fmri_1-vit_b_32.html
+Ranftl et al. (2021)，视觉任务中 ViT-Base 使用第 3、6、9、12 层，本实验预取其中三层：https://openaccess.thecvf.com/content/ICCV2021/html/Ranftl_Vision_Transformers_for_Dense_Prediction_ICCV_2021_paper.html
+Swin 与 MaxViT 的原论文定义多阶段骨干，具体编号是本实验的事前取样：https://arxiv.org/abs/2103.14030  https://research.google/pubs/maxvit-multi-axis-vision-transformer/
+完整取层与实现依据：https://github.com/pytorch/vision/tree/v0.19.1/torchvision/models
+这些论文支持层级取样、脑区和候选特征。具体层和脑区的配对是本实验检验的假设。
+
+实验与评分
+输入统一为 224 × 224 的原始图片及 ImageNet 均值、标准差。本次冻结官方 torchvision IMAGENET1K_V1 权重，并为每个模型运行随机种子 11、22、33 的对照。权重的架构、通道数、训练配方可有差异。每名被试 7,200 张训练图、1,440 张验证图、100 张独立测试图，测试图每张平均 12 次反应；测试类别已在训练集出现。
+主分析以全局空间均值作每通道特征，分别训练图像→ROI与 ROI→图像特征的岭回归，在验证集选正则化。每个目标单元在 100 张测试图上计算 Pearson r，在有变异的目标单元中取中位数，再对三人等权平均。
+敏感性分析仅用于预训练模型的正向编码，对照全局池化与 2 × 2 分区池化，均在训练图上标准化并近似 PCA 至 32 维（固定随机种子）；这保留了粗略空间布局，便于检验 V1 对位置信息的敏感性。另保存逐体素验证与测试相关，用于比较每个 ROI 统一选层和逐体素选层。两种选层均依据验证图，并在相同测试体素集评分。
+
+复现
+正式运行入口为 launch.sh，调用 run.py。pack.py 记录官方权重文件的验证和离线打包方式。prepare_rois.py 从 THINGS Figshare betas_csv.zip (v2) 提取 V1 和 hV4；原双侧 LOC 输入及图片沿用前次课程数据。源数据：https://elifesciences.org/articles/82580
