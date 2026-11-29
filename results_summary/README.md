@@ -4,6 +4,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| [共享体素筛选均值](screening/group_means.csv) · [逐模型逐被试配对](screening/paired.csv) · [课程平台反向结果](archives/THINGS_screening_results.zip) | 表 6 比较同一脑区全部体素、验证集前 50% 和前 25%。正反向共用体素，反向固定预测目标层，并为每种输入重新拟合读出。 |
 | [架构比较均值](architectures/group_means.csv) | 每个网络、脑区和预测方向在验证选层后的三人均值。图 2 对应预训练模型的 native 特征。 |
 | [逐被试选层](architectures/validation_selected.csv) · [逐层得分](architectures/all_layer_scores.csv) | 选中的网络层、验证及测试表现，以及包含随机初始化对照在内的 2,160 条逐条件记录。 |
 | [预训练增益](architectures/pretraining_gain.csv) · [逐体素选层](architectures/per_voxel_selection.csv) | 预训练与三个随机网络的比较，以及逐体素与整个脑区选层的敏感性分析。 |

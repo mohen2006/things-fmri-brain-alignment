@@ -40,3 +40,13 @@ python code/generalization/prepare_repeats.py data/betas_csv.zip code/training/b
 python code/generalization/study.py --loc data/loc.npz --rois data/v1_hv4.npz --images data/object_images --access-file data/publisher_image_access.txt --repeats data/repeats.npz --out runs/category-study
 python code/generalization/summarize.py results_summary/archives/THINGS_generalization_summary.zip code/training/labels.npz runs/category-summary
 ```
+
+## 使用同一批体素比较两个预测方向
+
+先按前文准备图像、脑响应和八个网络的权重。第一条命令用原归档的验证集分数确定各被试、各脑区的共享体素，复算正向表。第二条命令固定原来选定的反向目标层，在每种体素比例下重新校准岭回归。第三条直接核对课程平台归档并重算表 6，无需 GPU。
+
+```sh
+python code/screening/prepare.py results_summary/archives/THINGS_roi8_results.zip results_summary/archives/THINGS_roi8_tables.zip code/roi8
+python code/screening/decode.py --code code/roi8 --loc data/loc.npz --rois data/v1_hv4.npz --images data/object_images --access data/publisher_image_access.txt --out runs/screening-reverse
+python code/screening/summarize.py results_summary/screening/forward.csv results_summary/archives/THINGS_screening_results.zip runs/screening-table
+```

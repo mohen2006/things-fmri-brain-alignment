@@ -1,0 +1,9 @@
+{
+  "rows": 216,
+  "full_reference_checks": 72,
+  "max_full_abs_error": 0.0,
+  "split_sha256": "207a9c8e0b2e99ee2a61322db2b3a1a54b07761676f33f8aed1897f92f8530da",
+  "masks_sha256": "c1538809bfc997c7ae133f06d942e4f60fc636e61a5b13267eeee314e5188ac7",
+  "device": "NVIDIA H20",
+  "torch": "2.4.1+cu124"
+}
