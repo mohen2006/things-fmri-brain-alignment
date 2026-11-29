@@ -33,7 +33,7 @@
 
 相比 Lu 改编，加入反向项使三名被试的反向相关分别提高 0.066、0.062 和 0.060。相比同类错配，正确配对的平均额外增益为 0.021。与此同时，特征有效秩从 Lu 改编的 4.58 降至 3.85，提示模型特征的变异集中到了较少的方向。本研究观察到的改善主要体现在可解码性上。[逐被试与种子结果](results_summary/training/scores.csv) · [三个脑区的训练条件均值](results_summary/training/group_means.csv)
 
-![三名留出被试在正向监督、反向错配和双向训练条件下的 hV4 反向相关与 RSA](results_summary/figures/held_out_subjects.png)
+![以 Lu 正向监督为零基线，相同留出被试在反向同类错配和双向训练时的 hV4 反向相关变化与 RSA 变化](results_summary/figures/held_out_subjects.png)
 
 正反向 *r* 都用留出被试的训练图片单独校准读出，RSA 则直接比较 100 张测试图片的成对距离排序。三名被试、同一套测试图和固定的视觉适配器限定了这些结论的适用范围。
 
@@ -48,7 +48,7 @@
 
 同一测试类别在适配与校准过程中是否出现，由两组训练条件控制。ImageNet 预训练可能包含相近类别，三次抽样也共用同一套测试图。[逐被试结果](results_summary/generalization/subject_means.csv) · [逐种子配对差值](results_summary/generalization/paired_differences.csv) · [类别划分](results_summary/generalization/category_splits.npz)
 
-![未见类别的 hV4 反向预测增益。每个空心点对应同一被试、同一次类别抽样及同一训练种子下的一次配对比较，菱形为该被试的九次均值。](results_summary/figures/unseen_category_differences.png)
+![未见类别的 hV4 反向预测增益。空心圆、方块和三角区分三次类别抽样，各含三个训练种子。菱形和右侧数值给出每名被试九次配对差值的均值。](results_summary/figures/unseen_category_differences.png)
 
 另将每名被试的 12 个会话按奇偶分为两半，对每个体素跨 100 张图计算相关。三个脑区的分半相关中位数如下。
 

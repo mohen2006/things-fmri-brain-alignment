@@ -38,7 +38,7 @@ def style(ax):
 
 
 def workflow(out):
-    fig, ax = plt.subplots(figsize=(7.2, 3.30))
+    fig, ax = plt.subplots(figsize=(7.2, 3.75))
     fig.subplots_adjust(left=.012, right=.988, top=.99, bottom=.018)
     ax.set(xlim=(0,1), ylim=(0,1))
     ax.axis("off")
@@ -64,12 +64,15 @@ def workflow(out):
         arrow([(.236,.690),(.266,.690),(.266,y),(.295,y)])
         arrow([(.605,y),(.644,y),(.644,.690),(.680,.690)])
     ax.axhline(.432, color="#c4d1cd", lw=.8, xmin=.005, xmax=.995)
-    ax.text(.004,.345,"B   脑监督训练与留一被试评估",fontsize=11.6,color=INK)
-    box(.005,.040,.296,.222,"两名被试提供 hV4 监督","用训练图片优化视觉适配器")
-    box(.351,.040,.275,.222,"固定训练后的特征","在第三名被试上校准读出")
-    box(.678,.040,.314,.222,"同一批 100 张测试图","双向预测与表征相似性","#e1efea")
-    arrow([(.307,.151),(.345,.151)])
-    arrow([(.632,.151),(.673,.151)])
+    ax.text(.004,.365,"B   两人训练适配器，第三人评估",fontsize=11.6,color=INK)
+    box(.005,.114,.271,.158,"两名被试的 hV4","训练适配器后固定特征")
+    box(.323,.198,.334,.125,"用第三人的训练图","拟合正、反向岭回归")
+    box(.323,.019,.334,.125,"取第三人的测试图","计算脑与模型的图像间距离")
+    box(.710,.198,.282,.125,"双向预测","100 张测试图上的 r","#e1efea")
+    box(.710,.019,.282,.125,"表征相似性","两组距离排序的 ρ","#e1efea")
+    for y in (.261,.081):
+        arrow([(.281,.192),(.300,.192),(.300,y),(.318,y)])
+        arrow([(.663,y),(.705,y)])
     finish(fig, out, "图1_实验流程.png")
 
 
@@ -87,7 +90,9 @@ def layer_profiles(archive, out):
         ax.plot(range(3), model_means.T, color="#aebfba", lw=.85, marker="o", ms=2.3)
         ax.plot(range(3), model_means.mean(0), color=COLORS[0], lw=2, marker="o", ms=4)
         style(ax)
-        ax.set_title(roi, color=INK, fontsize=11)
+        overall = model_means.mean(0)
+        peak = overall.argmax()
+        ax.set_title(f"{roi}  ·  {('浅层','中层','深层')[peak]} {overall[peak]:.3f}", color=INK, fontsize=10.4)
         ax.set_xticks(range(3), ["浅层","中层","深层"])
         ax.set_xlim(-.12,2.12)
     axes[0].set_ylabel("正向预测  r")
@@ -127,7 +132,8 @@ def reliability(archive, out, histogram_csv):
                 w.writerows((s,roi,lo,hi,k) for lo,hi,k in zip(bins[:-1],bins[1:],n))
     fig, axes = plt.subplots(1,3,figsize=(7.2,2.25),sharex=True,sharey=True)
     for ax, roi in zip(axes, ROIS):
-        ax.axvline(0, color="#7d8785", lw=.8, zorder=0)
+        ax.axvspan(bins[0],0,color="#eff2f1",lw=0,zorder=0)
+        ax.axvline(0, color="#75837f", lw=.9, zorder=1)
         for s, color, dash in zip(SUBJECTS,COLORS,("-","--","-.")):
             n = counts[roi,s]
             assert np.all(n>=0) and n.sum()==int(summary[roi,s]["valid"])
@@ -150,25 +156,30 @@ def transfer(archive, out):
     fig, axes = plt.subplots(1,2,figsize=(7.2,2.5),sharex=True,sharey=True)
     for ax, ref, title in zip(axes,("Lu","Ours-shuffled"),("A   双向训练减 Lu 正向监督","B   双向训练减反向同类错配")):
         for j,(s,color) in enumerate(zip(SUBJECTS,COLORS)):
-            deltas = [val[s,d,k,"Ours"]-val[s,d,k,ref] for d in (101,202,303) for k in (11,22,33)]
+            deltas = np.array([[val[s,d,k,"Ours"]-val[s,d,k,ref] for k in (11,22,33)]
+                               for d in (101,202,303)])
             y = 2-j
-            ax.scatter(deltas, y+np.linspace(-.17,.17,9),s=18,linewidths=.7,
-                       facecolor="white",edgecolor=color,zorder=3)
-            ax.scatter([np.mean(deltas)],[y],marker="D",s=34,edgecolor="white",
+            for draw,row in enumerate(deltas):
+                ax.scatter(row,y+(1-draw)*.19+np.array([-.03,0,.03]),marker=("o","s","^")[draw],
+                           s=22,linewidths=.85,facecolor="white",edgecolor=color,zorder=3)
+            avg = deltas.mean()
+            ax.scatter([avg],[y],marker="D",s=38,edgecolor="white",
                        linewidths=.5,facecolor=color,zorder=4)
+            ax.text(.143,y,f"{avg:+.3f}",ha="right",va="center",fontsize=8.5,color=INK)
         style(ax)
         ax.grid(False,axis="y")
         ax.grid(axis="x",color="#dce3e1",lw=.6)
         ax.axvline(0,color="#687a77",lw=.85)
         ax.set_title(title,fontsize=10.5,loc="left",color=INK)
-        ax.set(ylim=(-.48,2.50),xlim=(-.006,.124))
+        ax.set(ylim=(-.45,2.55),xlim=(-.006,.145))
+        ax.text(.143,2.41,"均值",ha="right",fontsize=8.3,color=INK)
         ax.set_xticks([0,.03,.06,.09,.12])
         ax.set_yticks([2,1,0],["被试 01","被试 02","被试 03"])
         ax.tick_params(axis="y",length=0)
     fig.text(.53,.173,"hV4 反向预测相关差值  Δr",ha="center",fontsize=10)
-    fig.legend([Line2D([],[],ls="",marker="o",color="#526966",mfc="white",ms=5),
-                Line2D([],[],ls="",marker="D",color="#526966",ms=5)],
-               ["一次配对比较","同一被试九次的均值"],loc="lower center",ncol=2,frameon=False)
+    fig.legend([Line2D([],[],ls="",marker=m,color="#526966",mfc="white" if m!="D" else "#526966",ms=5)
+                for m in ("o","s","^","D")],
+               ["类别抽样 1","类别抽样 2","类别抽样 3","九次均值"],loc="lower center",ncol=4,frameon=False)
     fig.subplots_adjust(left=.105,right=.987,bottom=.35,top=.84,wspace=.19)
     finish(fig,out,"图6_未见类别配对差值.png")
 

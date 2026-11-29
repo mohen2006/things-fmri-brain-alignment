@@ -37,12 +37,12 @@ def main(a):
     plt.rcParams.update({"axes.unicode_minus":False,"font.size":10})
     g=rows(a.roi_results,"group_means.csv")
     vals={(r["model"],r["roi"],r["direction"]):float(r["mean_test_r"]) for r in g if r["readout"]=="native"}
-    fig,axs=plt.subplots(1,2,figsize=(7.0,3.25))
+    fig,axs=plt.subplots(1,2,figsize=(7.2,3.28),sharey=True)
     cmap=LinearSegmentedColormap.from_list("ink",["#f4f7f5","#b5d4c9","#49897c","#214c51"])
     for ax,d,ttl in zip(axs,["forward","reverse"],["A   图像特征 → 脑响应","B   脑响应 → 图像特征"]):
         m=np.array([[vals[k,r,d] for r in R] for k in MODELS])
         # Shared scale across both panels, with exact per-cell values.
-        ax.imshow(m,cmap=cmap,vmin=.09,vmax=.57,aspect="auto")
+        im=ax.imshow(m,cmap=cmap,vmin=0,vmax=.60,aspect="auto")
         ax.set_xticks(range(3),R)
         ax.set_yticks(range(8),MODELS)
         ax.tick_params(length=0)
@@ -50,28 +50,35 @@ def main(a):
         ax.set_title(ttl,loc="left",fontsize=11,pad=9)
         for spine in ax.spines.values(): spine.set_visible(False)
         for (i,j),v in np.ndenumerate(m):
-            ax.text(j,i,f"{v:.3f}",ha="center",va="center",color="white" if v>.395 else "#172e30",fontsize=9.5)
-    fig.subplots_adjust(left=.143,right=.99,bottom=.035,top=.83,wspace=.53)
-    fig.savefig(out/"图2_双向预测.png",dpi=320,facecolor="white")
+            ax.text(j,i,f"{v:.3f}",ha="center",va="center",color="white" if v>.40 else "#122625",fontsize=10)
+    fig.subplots_adjust(left=.175,right=.965,bottom=.18,top=.82,wspace=.09)
+    scale=fig.colorbar(im,cax=fig.add_axes([.42,.082,.40,.027]),orientation="horizontal",ticks=[0,.2,.4,.6])
+    scale.outline.set_visible(False)
+    scale.ax.tick_params(labelsize=8.5,length=2,pad=1)
+    fig.text(.39,.095,"测试相关  r",ha="right",va="center",fontsize=9)
+    fig.savefig(out/"图2_双向预测.png",dpi=360,facecolor="white")
     plt.close(fig)
     data=rows(a.train_results,"scores.csv")
     def agg(method,sub,k,roi="hV4"):
         return mean(float(r[k]) for r in data if r["held"]==sub and r["method"]==method and r["roi"]==roi)
-    fig,axs=plt.subplots(1,2,figsize=(7.0,2.45))
-    order=["Lu","Ours-shuffled","Ours"]
-    for ax,k,ttl in zip(axs,["decoding","rsa"],["A   反向预测（Pearson r）","B   表征相似性（Spearman ρ）"]):
+    fig,axs=plt.subplots(1,2,figsize=(7.2,2.55))
+    for ax,k,ttl in zip(axs,["decoding","rsa"],["A   反向预测的变化  Δr","B   表征相似性的变化  Δρ"]):
+        ax.axhline(0,color="#526363",lw=.9,ls="--")
         for s,c,m in zip(S,["#19665d","#b36035","#4f5692"],["o","s","^"]):
-            ax.plot(range(3),[agg(method,s,k) for method in order],marker=m,color=c,lw=1.45,ms=5,label="被试 "+s)
-        ax.set_xticks(range(3),["Lu 改编","同类错配","双向训练"])
+            base=agg("Lu",s,k)
+            ax.plot([0,1],[agg(method,s,k)-base for method in ("Ours-shuffled","Ours")],marker=m,color=c,lw=1.3,ms=5.5,label="被试 "+s)
+        ax.set_xticks([0,1],["反向同类错配","双向训练"])
         ax.set_title(ttl,fontsize=10.8,loc="left",pad=6)
         ax.tick_params(axis="both",length=0,labelsize=9)
         ax.grid(axis="y",color="#d8dfdc",lw=.6)
         ax.set_axisbelow(True)
         ax.spines[["top","right"]].set_visible(False)
-        ax.set_xlim(-.18,2.18)
-    fig.legend(*axs[0].get_legend_handles_labels(),loc="lower center",ncol=3,frameon=False,bbox_to_anchor=(.50,-.009),fontsize=8.5)
-    fig.subplots_adjust(left=.073,right=.989,bottom=.26,top=.83,wspace=.30)
-    fig.savefig(out/"图4_逐被试比较.png",dpi=320,facecolor="white")
+        ax.set_xlim(-.23,1.23)
+    axs[0].set(ylim=(-.004,.076),yticks=[0,.02,.04,.06])
+    axs[1].set(ylim=(-.016,.016),yticks=[-.015,-.010,-.005,0,.005,.010,.015])
+    fig.legend(*axs[0].get_legend_handles_labels(),loc="lower center",ncol=3,frameon=False,fontsize=9)
+    fig.subplots_adjust(left=.095,right=.975,bottom=.30,top=.85,wspace=.38)
+    fig.savefig(out/"图4_逐被试比较.png",dpi=360,facecolor="white")
     plt.close(fig)
     summary=[]
     for m in ["Frozen","CE","Li","Lu","Ours","Ours-shuffled"]:

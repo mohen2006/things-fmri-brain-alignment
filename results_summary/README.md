@@ -14,7 +14,7 @@
 | [类别条件均值](generalization/group_means.csv) · [逐人均值](generalization/subject_means.csv) · [配对差值](generalization/paired_differences.csv) | 同一批测试图在已见与未见类别条件下的 hV4 正向和反向读出、RSA 与特征有效秩。 |
 | [逐次训练得分](generalization/scores.csv) · [类别划分](generalization/category_splits.npz) · [运行记录](generalization/COMPLETE.json) | 各条件均用 480 个类别，三次抽样，三个训练种子和三名留出被试；共 162 次训练。 |
 | [实验流程](figures/study_design.png) · [架构比较](figures/bidirectional_prediction.png) · [网络层级曲线](figures/layer_profiles.png) | 图 1–3。图 3 同时展示单个模型和跨模型均值。 |
-| [逐被试训练比较](figures/held_out_subjects.png) · [分半可靠性直方图](figures/split_half_histograms.png) · [未见类别配对差值](figures/unseen_category_differences.png) | 图 4–6。直方图使用各被试、各脑区内的体素比例。[分箱计数](generalization/reliability_histogram.csv) |
+| [相对正向监督的逐被试差值](figures/held_out_subjects.png) · [分半可靠性直方图](figures/split_half_histograms.png) · [未见类别配对差值](figures/unseen_category_differences.png) | 图 4 以同一被试的 Lu 改编为参照。图 5 按被试、脑区计算体素比例。图 6 用点形区分三次训练类别抽样。[分箱计数](generalization/reliability_histogram.csv) |
 
 **三个指标的读法。** 正向和反向均先对每个体素或特征通道跨测试图片求 Pearson 相关，再取目标单元的中位数。RSA 对两套表征的 4,950 个配对距离求 Spearman 相关。训练条件先在同一被试内平均种子，再平均被试。三名被试约束了总体推断，跨人 RSA 提供表征结构参照。
 
