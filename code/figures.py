@@ -52,7 +52,7 @@ def main(a):
         for (i,j),v in np.ndenumerate(m):
             ax.text(j,i,f"{v:.3f}",ha="center",va="center",color="white" if v>.395 else "#172e30",fontsize=9.5)
     fig.subplots_adjust(left=.143,right=.99,bottom=.035,top=.83,wspace=.53)
-    fig.savefig(out/"图1_双向预测.png",dpi=320,facecolor="white")
+    fig.savefig(out/"图2_双向预测.png",dpi=320,facecolor="white")
     plt.close(fig)
     data=rows(a.train_results,"scores.csv")
     def agg(method,sub,k,roi="hV4"):
@@ -71,7 +71,7 @@ def main(a):
         ax.set_xlim(-.18,2.18)
     fig.legend(*axs[0].get_legend_handles_labels(),loc="lower center",ncol=3,frameon=False,bbox_to_anchor=(.50,-.009),fontsize=8.5)
     fig.subplots_adjust(left=.073,right=.989,bottom=.26,top=.83,wspace=.30)
-    fig.savefig(out/"图2_逐被试比较.png",dpi=320,facecolor="white")
+    fig.savefig(out/"图4_逐被试比较.png",dpi=320,facecolor="white")
     plt.close(fig)
     summary=[]
     for m in ["Frozen","CE","Li","Lu","Ours","Ours-shuffled"]:

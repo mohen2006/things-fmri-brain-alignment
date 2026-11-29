@@ -4,9 +4,9 @@
 
 **八种网络都以浅层最好地预测 V1。训练和读出校准均排除测试类别后，双向训练仍使三名留出被试的 hV4 更容易预测模型特征，反向相关均值从 0.585 升至 0.663。未见类别上的整体表征相似性从 0.050 降至 0.040。**
 
-- [课程论文 PDF · 10 页](report/course_report.pdf) · [可编辑的 Word 稿](report/source/course_report.docx)
+- [课程论文 PDF · 12 页](report/course_report.pdf) · [可编辑的 Word 稿](report/source/course_report.docx)
 - [实验环境、数据与复现命令](code/README.md)
-- [结果表及各指标的含义](results_summary/README.md)
+- [论文六幅图、结果表及指标说明](results_summary/README.md)
 
 ## 八种网络在三个脑区的表现
 
@@ -47,6 +47,8 @@
 | 未见 | 0.585 | 0.663 | 0.623 | +0.078 | +0.040 |
 
 同一测试类别在适配与校准过程中是否出现，由两组训练条件控制。ImageNet 预训练可能包含相近类别，三次抽样也共用同一套测试图。[逐被试结果](results_summary/generalization/subject_means.csv) · [逐种子配对差值](results_summary/generalization/paired_differences.csv) · [类别划分](results_summary/generalization/category_splits.npz)
+
+![未见类别的 hV4 反向预测增益。每个空心点对应同一被试、同一次类别抽样及同一训练种子下的一次配对比较，菱形为该被试的九次均值。](results_summary/figures/unseen_category_differences.png)
 
 另将每名被试的 12 个会话按奇偶分为两半，对每个体素跨 100 张图计算相关。三个脑区的分半相关中位数如下。
 

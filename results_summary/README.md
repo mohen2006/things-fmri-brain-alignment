@@ -4,7 +4,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| [架构比较均值](architectures/group_means.csv) | 每个网络、脑区和预测方向在验证选层后的三人均值。图 1 对应预训练模型的 native 特征。 |
+| [架构比较均值](architectures/group_means.csv) | 每个网络、脑区和预测方向在验证选层后的三人均值。图 2 对应预训练模型的 native 特征。 |
 | [逐被试选层](architectures/validation_selected.csv) · [逐层得分](architectures/all_layer_scores.csv) | 选中的网络层、验证及测试表现，以及包含随机初始化对照在内的 2,160 条逐条件记录。 |
 | [预训练增益](architectures/pretraining_gain.csv) · [逐体素选层](architectures/per_voxel_selection.csv) | 预训练与三个随机网络的比较，以及逐体素与整个脑区选层的敏感性分析。 |
 | [训练条件均值](training/group_means.csv) · [训练逐项得分](training/scores.csv) | V1、hV4 和 LOC 的编码、解码、RSA、有效秩与分类结果。得分表有 144 行，包含冻结参照。 |
@@ -13,7 +13,8 @@
 | [分半可靠性](generalization/reliability.csv) · [补充实验公开汇总包](archives/THINGS_generalization_summary.zip) | 每名被试、每个脑区在奇数和偶数会话之间的体素相关中位数、四分位数和正相关比例。 |
 | [类别条件均值](generalization/group_means.csv) · [逐人均值](generalization/subject_means.csv) · [配对差值](generalization/paired_differences.csv) | 同一批测试图在已见与未见类别条件下的 hV4 正向和反向读出、RSA 与特征有效秩。 |
 | [逐次训练得分](generalization/scores.csv) · [类别划分](generalization/category_splits.npz) · [运行记录](generalization/COMPLETE.json) | 各条件均用 480 个类别，三次抽样，三个训练种子和三名留出被试；共 162 次训练。 |
-| [架构比较图](figures/bidirectional_prediction.png) · [逐被试训练比较图](figures/held_out_subjects.png) | 论文两张主图的高分辨率版本。 |
+| [实验流程](figures/study_design.png) · [架构比较](figures/bidirectional_prediction.png) · [网络层级曲线](figures/layer_profiles.png) | 图 1–3。图 3 同时展示单个模型和跨模型均值。 |
+| [逐被试训练比较](figures/held_out_subjects.png) · [分半可靠性直方图](figures/split_half_histograms.png) · [未见类别配对差值](figures/unseen_category_differences.png) | 图 4–6。直方图使用各被试、各脑区内的体素比例。[分箱计数](generalization/reliability_histogram.csv) |
 
 **三个指标的读法。** 正向和反向均先对每个体素或特征通道跨测试图片求 Pearson 相关，再取目标单元的中位数。RSA 对两套表征的 4,950 个配对距离求 Spearman 相关。训练条件先在同一被试内平均种子，再平均被试。三名被试约束了总体推断，跨人 RSA 提供表征结构参照。
 

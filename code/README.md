@@ -24,10 +24,11 @@ python code/training/train.py --loc data/loc.npz --rois data/v1_hv4.npz --images
 
 ## 从正式分数重画论文图表
 
-下列命令从已发布的结果表重画两张主图，并用脑响应矩阵复算跨被试 RSA。把字体路径替换为本机已安装的中文字体路径。
+第一条命令重画图 2、图 4，并用脑响应矩阵复算跨被试 RSA。第二条命令生成图 1、图 3、图 5 和图 6，仅需仓库中的结果与分箱计数。把字体路径替换为支持中文的本机字体。
 
 ```sh
 python code/figures.py --roi-results results_summary/archives/THINGS_roi8_tables.zip --train-results results_summary/archives/THINGS_braintrain_scores.zip --loc data/loc.npz --rois data/v1_hv4.npz --out runs/paper_figures --font /path/to/chinese-font.ttf
+python code/analysis_figures.py --roi-results results_summary/archives/THINGS_roi8_tables.zip --generalization results_summary/archives/THINGS_generalization_summary.zip --histogram results_summary/generalization/reliability_histogram.csv --out runs/paper_figures --font /path/to/chinese-font.ttf
 ```
 
 ## 复现分半可靠性和未见类别检验
